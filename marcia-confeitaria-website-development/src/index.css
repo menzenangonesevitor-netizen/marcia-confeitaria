@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
+
+  --color-cream-50: #fdfaf5;
+  --color-cream-100: #faf3e7;
+  --color-cream-200: #f2e4cc;
+  --color-cream-300: #e8d0a8;
+  --color-rose-warm: #c97b63;
+  --color-rose-deep: #a65240;
+  --color-chocolate: #4a2c1a;
+  --color-chocolate-light: #6b4423;
+  --color-gold: #c9a961;
+  --color-gold-dark: #8b7a3e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  color: #3a2418;
+  background-color: #fdfaf5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-script {
+  font-family: "Dancing Script", cursive;
+}
+
+/* Subtle paper texture overlay */
+.paper-texture {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(201, 123, 99, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 122, 62, 0.04) 0%, transparent 50%);
+}
+
+/* Decorative divider */
+.ornament::before,
+.ornament::after {
+  content: "";
+  display: inline-block;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a961, transparent);
+  vertical-align: middle;
+  margin: 0 1rem;
+}
+
+/* Floating animation for hero decoration */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fdfaf5;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9a961;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8b7a3e;
+}
